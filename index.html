@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌺 Aloha Hawaii — Programme Famille 13-27 Février</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0077a8;
+    --lagoon: #00b4d8;
+    --sand: #f5e6c8;
+    --coral: #e85d4a;
+    --palm: #2d6a4f;
+    --sunset: #f4a261;
+    --lava: #1a1a2e;
+    --foam: #f0f8ff;
+    --gold: #d4a017;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  input, select, textarea, button { -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--lava);
+    color: var(--sand);
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 340px;
+    background: linear-gradient(160deg, #0a3d62 0%, #0077a8 40%, #00b4d8 70%, #f4a261 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px 80px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0; right: 0;
+    height: 80px;
+    background: var(--lava);
+    clip-path: ellipse(60% 100% at 50% 100%);
+  }
+  .wave-bg {
+    position: absolute;
+    bottom: 40px; left: 0; right: 0;
+    height: 120px;
+    opacity: 0.15;
+    background: repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.3) 40px, rgba(255,255,255,0.3) 42px);
+    animation: wavemove 8s linear infinite;
+  }
+  @keyframes wavemove { from { transform: translateX(0); } to { transform: translateX(42px); } }
+
+  .hero-emoji { font-size: 3rem; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    line-height: 1.1;
+  }
+  .hero h1 span { color: var(--sunset); font-style: italic; }
+  .hero-sub {
+    margin-top: 14px;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    color: #fff;
+    backdrop-filter: blur(6px);
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 28px 20px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: rgba(255,255,255,0.7); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* WEEK HEADERS */
+  .week-header {
+    text-align: center;
+    padding: 40px 20px 10px;
+  }
+  .week-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--lagoon);
+    letter-spacing: 1px;
+  }
+  .week-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--coral), var(--sunset));
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+
+  /* DAYS GRID */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 20px 24px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  /* DAY CARD */
+  .day-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    overflow: visible;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .day-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+  .day-header {
+    padding: 18px 20px 14px;
+    background: linear-gradient(135deg, rgba(0,119,168,0.35), rgba(0,180,216,0.15));
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: #fff;
+  }
+  .day-num {
+    font-size: 2rem;
+    font-weight: 900;
+    font-family: 'Playfair Display', serif;
+    color: var(--lagoon);
+    line-height: 1;
+  }
+  .day-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+
+  /* HALF DAYS */
+  .half {
+    padding: 16px 20px;
+  }
+  .half + .half {
+    border-top: 1px dashed rgba(255,255,255,0.08);
+  }
+  .half-time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .half-icon { font-size: 1.2rem; }
+  .half-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 500;
+  }
+
+  .activity {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border-left: 3px solid transparent;
+    transition: background 0.2s;
+  }
+  .activity:hover { background: rgba(255,255,255,0.05); }
+
+  .activity-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .activity-content { flex: 1; }
+  .activity-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .activity-detail {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+  .activity-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-top: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Category colors */
+  .cat-star { border-left-color: var(--gold); }
+  .cat-star .activity-tag { background: rgba(212,160,23,0.2); color: var(--gold); }
+
+  .cat-nature { border-left-color: var(--palm); }
+  .cat-nature .activity-tag { background: rgba(45,106,79,0.3); color: #52b788; }
+
+  .cat-culture { border-left-color: var(--coral); }
+  .cat-culture .activity-tag { background: rgba(232,93,74,0.2); color: #ff8b7b; }
+
+  .cat-beach { border-left-color: var(--lagoon); }
+  .cat-beach .activity-tag { background: rgba(0,180,216,0.2); color: var(--lagoon); }
+
+  .cat-food { border-left-color: var(--sunset); }
+  .cat-food .activity-tag { background: rgba(244,162,97,0.2); color: var(--sunset); }
+
+  .cat-surprise { border-left-color: #b48ead; }
+  .cat-surprise .activity-tag { background: rgba(180,142,173,0.2); color: #c9a7c4; }
+
+  .cat-transport { border-left-color: rgba(255,255,255,0.3); }
+  .cat-transport .activity-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); }
+
+  /* Transport pills */
+  .transport-bar {
+    margin: 8px 0 4px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .transport-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.55);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* TIPS BOX */
+  .tips-box {
+    margin: 10px 20px 16px;
+    padding: 12px 14px;
+    background: rgba(0,180,216,0.08);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 12px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+  .tips-box strong { color: var(--lagoon); }
+
+  /* PRACTICAL */
+  .practical-section {
+    max-width: 900px;
+    margin: 20px auto 60px;
+    padding: 0 24px;
+  }
+  .practical-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--sunset);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .practical-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .pcard {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .pcard h4 {
+    font-size: 0.85rem;
+    color: var(--lagoon);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pcard p, .pcard li {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+  .pcard ul { padding-left: 14px; }
+
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(255,255,255,0.25);
+    font-size: 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .footer span { color: var(--coral); }
+
+  /* ── CUSTOMIZATION PANEL ── */
+  .customize-btn {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    z-index: 9999;
+    background: linear-gradient(135deg, var(--ocean), var(--palm));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 22px;
+    font-size: 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .customize-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,0.6); }
+
+  .customize-panel {
+    position: fixed;
+    bottom: 80px; right: 24px;
+    z-index: 9999;
+    width: 340px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: rgba(26,26,46,0.97);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 24px;
+    display: none;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    font-family: 'DM Sans', sans-serif;
+    backdrop-filter: blur(20px);
+  }
+  .customize-panel.open { display: block; }
+
+  .customize-panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--sunset);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .close-panel {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none; color: rgba(255,255,255,0.5);
+    font-size: 1.2rem; cursor: pointer; line-height: 1;
+  }
+  .close-panel:hover { color: #fff; }
+
+  .panel-section { margin-bottom: 20px; }
+  .panel-section label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 8px;
+  }
+
+  .color-row {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+  }
+  .color-row .color-preview {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+  }
+  .color-row input[type="color"] {
+    position: absolute; opacity: 0; width: 0; height: 0;
+  }
+  .color-row input[type="text"] {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #fff;
+    font-size: 0.8rem;
+    font-family: 'Courier New', monospace;
+  }
+  .color-row input[type="text"]:focus { outline: none; border-color: var(--lagoon); }
+  .color-row .swatch-label {
+    font-size: 0.7rem; color: rgba(255,255,255,0.5); width: 80px; flex-shrink: 0;
+  }
+
+  .font-select {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #fff;
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+  .font-select option { background: #1a1a2e; color: #fff; }
+
+  .rgb-row { display: flex; gap: 6px; align-items: center; }
+  .rgb-row input[type="number"] {
+    width: 56px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 6px 8px;
+    color: #fff;
+    font-size: 0.78rem;
+    font-family: 'Courier New', monospace;
+    -moz-appearance: textfield;
+  }
+  .rgb-row input[type="number"]:focus { outline: none; border-color: var(--lagoon); }
+  .rgb-row span { font-size: 0.7rem; color: rgba(255,255,255,0.4); }
+  .rgb-preview {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+
+  .btn-row { display: flex; gap: 8px; margin-top: 16px; }
+  .btn-reset, .btn-save {
+    flex: 1;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 0.78rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-reset { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+  .btn-save { background: linear-gradient(135deg, var(--ocean), var(--palm)); color: #fff; }
+  .btn-reset:hover, .btn-save:hover { opacity: 0.85; }
+
+  /* ── INLINE EDITING ── */
+  .edit-btn {
+    background: none; border: none;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.85rem; cursor: pointer;
+    padding: 2px 4px; border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+    flex-shrink: 0;
+  }
+  .edit-btn:hover { color: var(--lagoon); background: rgba(0,180,216,0.15); }
+  .day-card-header-actions { display: flex; align-items: center; gap: 4px; }
+
+  .editable-name.editing, .editable-detail.editing {
+    outline: 1px dashed var(--lagoon);
+    background: rgba(0,180,216,0.08);
+    border-radius: 4px;
+    padding: 0 4px;
+    cursor: text;
+  }
+
+  /* ── ADD ACTIVITY ── */
+  .add-activity-btn {
+    background: none;
+    border: 1px dashed rgba(255,255,255,0.18);
+    border-radius: 10px;
+    padding: 8px 14px;
+    margin-top: 6px;
+    width: 100%;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.76rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.2s;
+  }
+  .add-activity-btn:hover {
+    border-color: var(--lagoon);
+    color: var(--lagoon);
+    background: rgba(0,180,216,0.06);
+  }
+
+  .new-activity-form {
+    background: rgba(0,180,216,0.06);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 6px;
+    display: none;
+  }
+  .new-activity-form.open { display: block; }
+  .new-activity-form input, .new-activity-form select {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 7px 10px;
+    color: #fff;
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 8px;
+  }
+  .new-activity-form input:focus, .new-activity-form select:focus {
+    outline: none; border-color: var(--lagoon);
+  }
+  .new-activity-form select option { background: #1a1a2e; color: #fff; }
+  .new-activity-form .form-actions { display: flex; gap: 8px; }
+  .new-activity-form .form-confirm {
+    flex: 1;
+    padding: 8px;
+    background: linear-gradient(135deg, var(--ocean), var(--palm));
+    color: #fff; border: none; border-radius: 8px;
+    font-size: 0.78rem; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; font-weight: 600;
+  }
+  .new-activity-form .form-cancel {
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.6); border: none; border-radius: 8px;
+    font-size: 0.78rem; font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+
+  /* Activity delete */
+  .delete-activity {
+    background: none; border: none;
+    color: rgba(255,255,255,0.2);
+    font-size: 0.75rem; cursor: pointer;
+    padding: 2px; flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .activity:hover .delete-activity { color: rgba(232,93,74,0.5); }
+  .delete-activity:hover { color: var(--coral) !important; }
+
+  /* notes per day */
+  .day-notes {
+    margin: 0 20px 16px;
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    display: none;
+  }
+  .day-notes.show { display: block; }
+  .day-notes .note-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .day-notes textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.78rem;
+    font-family: 'DM Sans', sans-serif;
+    resize: vertical;
+    min-height: 48px;
+    line-height: 1.5;
+  }
+  .day-notes textarea:focus { outline: none; border-color: var(--lagoon); }
+  .add-note-btn {
+    background: none; border: 1px dashed rgba(255,255,255,0.12);
+    border-radius: 8px; padding: 5px 12px;
+    color: rgba(255,255,255,0.25); font-size: 0.72rem;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.2s;
+  }
+  .add-note-btn:hover { border-color: var(--sunset); color: var(--sunset); }
+
+  /* ── DAY CARD EDITING ── */
+  .day-card {
+    position: relative;
+  }
+  .day-card:hover .day-edit-btn { opacity: 1; }
+  .day-edit-btn {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.6); border-radius: 8px;
+    padding: 4px 8px; font-size: 0.72rem; cursor: pointer;
+    opacity: 0; transition: opacity 0.2s, background 0.2s;
+    z-index: 10; display: flex; align-items: center; gap: 4px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .day-edit-btn:hover { background: rgba(0,180,216,0.3); color: #fff; }
+
+  .activity { position: relative; }
+  .activity:hover .act-btn { opacity: 1; }
+  .act-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 0.75rem; padding: 2px 4px; border-radius: 4px;
+    opacity: 0; transition: opacity 0.2s, background 0.2s;
+    flex-shrink: 0; line-height: 1;
+  }
+  .act-btn:hover { background: rgba(255,255,255,0.1); }
+  .act-edit { color: rgba(0,180,216,0.6); }
+  .act-edit:hover { color: var(--lagoon); }
+  .act-del { color: rgba(232,93,74,0.4); }
+  .act-del:hover { color: var(--coral); }
+
+  .add-act-btn {
+    background: none;
+    border: 1px dashed rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 6px 12px; margin-top: 6px;
+    width: 100%; color: rgba(255,255,255,0.3);
+    font-size: 0.74rem; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; display: flex; align-items: center;
+    justify-content: center; gap: 4px; transition: all 0.2s;
+  }
+  .add-act-btn:hover { border-color: var(--lagoon); color: var(--lagoon); background: rgba(0,180,216,0.06); }
+
+  .edit-input {
+    background: rgba(0,0,0,0.3); border: 1px dashed var(--lagoon);
+    border-radius: 6px; padding: 2px 6px; color: #fff;
+    font-family: inherit; font-size: inherit; width: 100%;
+    outline: none;
+  }
+  .edit-input:focus { border-color: var(--lagoon); border-style: solid; }
+
+  .day-title-editable, .day-label-editable, .day-num-editable {
+    cursor: pointer; border-radius: 4px; padding: 1px 4px;
+    transition: background 0.2s;
+  }
+  .day-title-editable:hover, .day-label-editable:hover, .day-num-editable:hover {
+    background: rgba(0,180,216,0.15);
+    outline: 1px dashed rgba(0,180,216,0.4);
+  }
+
+  .act-inline-form {
+    background: rgba(0,180,216,0.06);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 10px; padding: 10px; margin-top: 6px;
+    display: none;
+  }
+  .act-inline-form.show { display: block; }
+  .act-inline-form input, .act-inline-form select {
+    width: 100%; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 6px;
+    padding: 5px 8px; color: #fff; font-size: 0.78rem;
+    font-family: 'DM Sans', sans-serif; margin-bottom: 6px;
+  }
+  .act-inline-form input:focus, .act-inline-form select:focus {
+    outline: none; border-color: var(--lagoon);
+  }
+  .act-inline-form select option { background: #1a1a2e; color: #fff; }
+  .act-inline-form .form-actions { display: flex; gap: 6px; }
+  .act-inline-form .form-ok {
+    flex: 1; padding: 6px; border: none; border-radius: 6px;
+    background: linear-gradient(135deg, var(--ocean), var(--palm));
+    color: #fff; font-size: 0.76rem; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; font-weight: 600;
+  }
+  .act-inline-form .form-cancel {
+    padding: 6px 12px; border: none; border-radius: 6px;
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5);
+    font-size: 0.76rem; font-family: 'DM Sans', sans-serif; cursor: pointer;
+  }
+
+  /* ── HERO FLOWER MESSAGE ── */
+  .hero-emoji { cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .maman-msg {
+    display: none;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 99999; background: rgba(0,0,0,0.85);
+    -webkit-justify-content: center; justify-content: center;
+    -webkit-align-items: center; align-items: center;
+    -webkit-animation: fadeIn 0.3s ease; animation: fadeIn 0.3s ease;
+  }
+  .maman-msg.show { display: -webkit-flex; display: flex; }
+  .maman-msg span {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 8vw, 5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #f4a261, #e85d4a, #d4a017, #f4a261);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-animation: gradientShift 2s ease infinite; animation: gradientShift 2s ease infinite;
+    text-shadow: none; text-align: center; padding: 20px;
+  }
+  .maman-msg .close-maman {
+    position: absolute; top: 20px; right: 24px;
+    background: none; border: none; color: rgba(255,255,255,0.5);
+    font-size: 1.5rem; cursor: pointer; -webkit-transition: color 0.2s; transition: color 0.2s;
+  }
+  .maman-msg .close-maman:hover { color: #fff; }
+  @-webkit-keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @-webkit-keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wave-bg"></div>
+  <div class="hero-emoji">🌺</div>
+  <h1>Aloha <span>Oahu</span></h1>
+  <div class="hero-sub">Programme Famille · 13 — 27 Février</div>
+  <div class="hero-badges">
+    <span class="badge">🏨 Ala Moana</span>
+    <span class="badge">👨‍👩‍👧‍👦 En famille</span>
+    <span class="badge">🚌 Transports en commun</span>
+    <span class="badge">☀️ Oahu uniquement</span>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="dot" style="background:var(--gold)"></div> Incontournable ⭐</div>
+  <div class="legend-item"><div class="dot" style="background:#52b788"></div> Nature / Rando</div>
+  <div class="legend-item"><div class="dot" style="background:#ff8b7b"></div> Culture / Histoire</div>
+  <div class="legend-item"><div class="dot" style="background:var(--lagoon)"></div> Plage / Mer</div>
+  <div class="legend-item"><div class="dot" style="background:var(--sunset)"></div> Gastronomie</div>
+  <div class="legend-item"><div class="dot" style="background:#c9a7c4"></div> Surprise 🎁</div>
+</div>
+
+<!-- SEMAINE 1 -->
+<div class="week-header">
+  <h2>Semaine 1 · Arrivée & Waikiki</h2>
+  <div class="week-divider"></div>
+</div>
+
+<div class="days-grid">
+
+  <!-- 13 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Vendredi · Arrivée</div>
+        <div class="day-label">Journée de transit</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">13</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-transport">
+        <span class="activity-icon">✈️</span>
+        <div class="activity-content">
+          <div class="activity-name">Vol & arrivée à HNL</div>
+          <div class="activity-detail">Atterrissage à Honolulu International Airport</div>
+          <span class="activity-tag">Transit</span>
+        </div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌤️</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-transport">
+        <span class="activity-icon">🚌</span>
+        <div class="activity-content">
+          <div class="activity-name">Bus #20 → Ala Moana</div>
+          <div class="activity-detail">Airport → centre-ville, ~40 min, $3/adulte</div>
+          <span class="activity-tag">The Bus</span>
+        </div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Soir</span></div>
+      <div class="activity cat-food">
+        <span class="activity-icon">🍜</span>
+        <div class="activity-content">
+          <div class="activity-name">Ala Moana Food Court</div>
+          <div class="activity-detail">Poke bowl, plate lunch, découverte locale. 5 min à pied.</div>
+          <span class="activity-tag">Gastronomie</span>
+        </div>
+      </div>
+      <div class="activity cat-beach">
+        <span class="activity-icon">🌅</span>
+        <div class="activity-content">
+          <div class="activity-name">Coucher de soleil à Ala Moana Beach</div>
+          <div class="activity-detail">Premier contact avec l'océan Pacifique, 5 min à pied</div>
+          <span class="activity-tag">Plage</span>
+        </div>
+      </div>
+    </div>
+    <div class="tips-box"><strong>💡 Conseil jet-lag :</strong> Restez éveillés jusqu'à 21h heure locale pour vous adapter rapidement.</div>
+  </div>
+
+  <!-- 14 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Samedi · Saint-Valentin 💕</div>
+        <div class="day-label">Waikiki & Downtown</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">14</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">🤿</span>
+        <div class="activity-content">
+          <div class="activity-name">Atlantis Submarine 🌟</div>
+          <div class="activity-detail">Sous-marin touristique, 100 pieds de profondeur. Départ pier Hilton Waikiki. Réserver à l'avance. ~$120/adulte, $60/enfant</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #8 Ala Moana → Waikiki (15 min)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi / Soir</span></div>
+      <div class="activity cat-beach">
+        <span class="activity-icon">🏄</span>
+        <div class="activity-content">
+          <div class="activity-name">Plage de Waikiki</div>
+          <div class="activity-detail">Leçon de surf initiation en famille (Waikiki Beach Services)</div>
+          <span class="activity-tag">Plage</span>
+        </div>
+      </div>
+      <div class="activity cat-culture">
+        <span class="activity-icon">🗿</span>
+        <div class="activity-content">
+          <div class="activity-name">Statue de Duke Kahanamoku</div>
+          <div class="activity-detail">Père du surf moderne — photo incontournable</div>
+          <span class="activity-tag">Culture</span>
+        </div>
+      </div>
+      <div class="activity cat-food">
+        <span class="activity-icon">🍦</span>
+        <div class="activity-content">
+          <div class="activity-name">Dîner romantique + glace Matsumoto</div>
+          <div class="activity-detail">Pour la Saint-Valentin, restaurants sur Kalakaua Ave</div>
+          <span class="activity-tag">Gastronomie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Dimanche · Pearl Harbor</div>
+        <div class="day-label">Mémorial historique</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">15</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin (départ tôt 7h30)</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">⚓</span>
+        <div class="activity-content">
+          <div class="activity-name">Pearl Harbor · USS Arizona Memorial 🌟</div>
+          <div class="activity-detail">Film + bateau sur l'épave. Gratuit, tickets à réserver en ligne. Arriver tôt, files longues.</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="activity cat-culture">
+        <span class="activity-icon">🚢</span>
+        <div class="activity-content">
+          <div class="activity-name">USS Battleship Missouri</div>
+          <div class="activity-detail">Cuirassé où fut signée la capitulation japonaise. ~$32/adulte</div>
+          <span class="activity-tag">Histoire</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #20 Ala Moana → Pearl Harbor (45 min)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-culture">
+        <span class="activity-icon">✈️</span>
+        <div class="activity-content">
+          <div class="activity-name">Pacific Aviation Museum</div>
+          <div class="activity-detail">Avions de la WWII sur Ford Island. Inclus dans certains passes Pearl Harbor.</div>
+          <span class="activity-tag">Histoire</span>
+        </div>
+      </div>
+      <div class="activity cat-food">
+        <span class="activity-icon">🍱</span>
+        <div class="activity-content">
+          <div class="activity-name">Retour & dîner Koreantown</div>
+          <div class="activity-detail">Quartier coréen près d'Ala Moana, BBQ coréen en famille</div>
+          <span class="activity-tag">Gastronomie</span>
+        </div>
+      </div>
+    </div>
+    <div class="tips-box"><strong>💡 Tips :</strong> Pearl Harbor gratuit mais navette payante. Pas de sacs. Prévoir 5-6h sur place.</div>
+  </div>
+
+  <!-- 16 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Lundi · Jardins & Botanique</div>
+        <div class="day-label">Nature verdoyante</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">16</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">🌿</span>
+        <div class="activity-content">
+          <div class="activity-name">Ho'omaluhia Botanical Garden 🌟</div>
+          <div class="activity-detail">Jardin botanique spectaculaire avec montagnes Ko'olau en fond. GRATUIT ! Idéal photo de famille.</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #55 → Kaneohe (1h)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-nature">
+        <span class="activity-icon">🦜</span>
+        <div class="activity-content">
+          <div class="activity-name">Kualoa Ranch · Secret Island Beach</div>
+          <div class="activity-detail">Plage privée face aux montagnes Koolau. Kayak, paddleboard.</div>
+          <span class="activity-tag">Nature</span>
+        </div>
+      </div>
+      <div class="activity cat-surprise">
+        <span class="activity-icon">🎁</span>
+        <div class="activity-content">
+          <div class="activity-name">Surprise : Waimea Valley</div>
+          <div class="activity-detail">Jardin botanique + cascades + baignade au Waimea Falls. ~$20/personne</div>
+          <span class="activity-tag">Surprise</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 17 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Mardi · Jurassic Park Valley</div>
+        <div class="day-label">Kualoa Ranch Adventure</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">17</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">🦕</span>
+        <div class="activity-content">
+          <div class="activity-name">Kualoa Ranch — Movie Sites Tour 🌟</div>
+          <div class="activity-detail">Vallée de Jurassic Park, Lost, Kong Skull Island, Hawaii 5-0. Tour en bus 1h30. Réserver impérativement. ~$60/adulte.</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #55 Ala Moana → Kualoa (1h15)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">🎬</span>
+        <div class="activity-content">
+          <div class="activity-name">Hawaii Five-0 Filming Locations</div>
+          <div class="activity-detail">Book Building Downtown Honolulu (QG de Five-0), Magnum P.I. grounds sur la Ranch même !</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="activity cat-nature">
+        <span class="activity-icon">🏖️</span>
+        <div class="activity-content">
+          <div class="activity-name">Kaaawa Beach Park</div>
+          <div class="activity-detail">Plage calme et peu fréquentée à côté du ranch. Baignade en famille.</div>
+          <span class="activity-tag">Nature</span>
+        </div>
+      </div>
+    </div>
+    <div class="tips-box"><strong>🎬 Fun fact :</strong> Kualoa Ranch = site de tournage de 50+ films/séries. Les enfants adorent repérer les décors !</div>
+  </div>
+
+  <!-- 18 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Mercredi · Diamond Head Road</div>
+        <div class="day-label">Cratère volcanique</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">18</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin tôt (départ 7h)</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">🌋</span>
+        <div class="activity-content">
+          <div class="activity-name">Diamond Head Crater Trail 🌟</div>
+          <div class="activity-detail">Randonnée mythique 2,4 km aller-retour dans le cratère. Vue panoramique sur Waikiki. $5/voiture ou gratuit bus. Arriver à l'ouverture (6h).</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #23 ou #24 depuis Waikiki (20 min)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-beach">
+        <span class="activity-icon">🐢</span>
+        <div class="activity-content">
+          <div class="activity-name">Kahala Beach — Tortues marines 🐢</div>
+          <div class="activity-detail">Plage résidentielle calme où les tortues vertes viennent se reposer. Snorkeling possible.</div>
+          <span class="activity-tag">Plage</span>
+        </div>
+      </div>
+      <div class="activity cat-surprise">
+        <span class="activity-icon">🎁</span>
+        <div class="activity-content">
+          <div class="activity-name">Surprise : Kahala Hotel Dolphin Quest</div>
+          <div class="activity-detail">Interaction avec dauphins dans le lagon du Kahala Hotel. Expérience unique pour les enfants. Réserver.</div>
+          <span class="activity-tag">Surprise</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SEMAINE 2 -->
+<div class="week-header">
+  <h2>Semaine 2 · Nord & Windward Coast</h2>
+  <div class="week-divider"></div>
+</div>
+
+<div class="days-grid">
+
+  <!-- 19 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Jeudi · North Shore</div>
+        <div class="day-label">Vagues légendaires</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">19</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-beach">
+        <span class="activity-icon">🌊</span>
+        <div class="activity-content">
+          <div class="activity-name">Waimea Bay Beach Park</div>
+          <div class="activity-detail">Plage emblématique du North Shore. Saut du rocher en saison calme (fév = bonnes conditions). Parking + bus.</div>
+          <span class="activity-tag">Plage</span>
+        </div>
+      </div>
+      <div class="activity cat-nature">
+        <span class="activity-icon">🌺</span>
+        <div class="activity-content">
+          <div class="activity-name">Waimea Valley Botanical Garden</div>
+          <div class="activity-detail">100 acres de plantes tropicales, cascades, baignade naturelle. ~$20/personne</div>
+          <span class="activity-tag">Nature</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #60 Ala Moana → North Shore (1h45)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">🍤</span>
+        <div class="activity-content">
+          <div class="activity-name">Shrimp Trucks de Kahuku 🌟</div>
+          <div class="activity-detail">Giovanni's Shrimp Truck — institution locale. Crevettes à l'ail mythiques !</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="activity cat-beach">
+        <span class="activity-icon">🤙</span>
+        <div class="activity-content">
+          <div class="activity-name">Sunset Beach & Ehukai (Banzai Pipeline)</div>
+          <div class="activity-detail">Observer les surfeurs pros sur les plus grosses vagues du monde. Spectacle gratuit !</div>
+          <span class="activity-tag">Plage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Vendredi · Luau Traditionnel</div>
+        <div class="day-label">Soirée polynésienne</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">20</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-culture">
+        <span class="activity-icon">🏛️</span>
+        <div class="activity-content">
+          <div class="activity-name">Bishop Museum</div>
+          <div class="activity-detail">Plus grand musée d'histoire naturelle & culture hawaïenne du Pacifique. ~$30/adulte, $20/enfant</div>
+          <span class="activity-tag">Culture</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #2 depuis Ala Moana (20 min)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Soir (réserver impérativement)</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">🌺</span>
+        <div class="activity-content">
+          <div class="activity-name">Polynesian Cultural Center Luau 🌟</div>
+          <div class="activity-detail">Le meilleur luau d'Oahu. Buffet imu (cochon de terre), spectacle hula, feu. ~$120/adulte. Navette depuis Waikiki incluse selon formule.</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="activity cat-culture">
+        <span class="activity-icon">🎭</span>
+        <div class="activity-content">
+          <div class="activity-name">Show "Ha : Breath of Life"</div>
+          <div class="activity-detail">Spectacle en soirée au PCC — histoire polynésienne, danse du feu. Inclus selon formule.</div>
+          <span class="activity-tag">Culture</span>
+        </div>
+      </div>
+    </div>
+    <div class="tips-box"><strong>🌺 Alternative Luau :</strong> Paradise Cove Luau (côte Ouest) ou Royal Hawaiian Luau sur la plage de Waikiki (plus romantique, moins spectaculaire).</div>
+  </div>
+
+  <!-- 21 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Samedi · Randonnée Manoa</div>
+        <div class="day-label">Forêt tropicale & chutes</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">21</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">💧</span>
+        <div class="activity-content">
+          <div class="activity-name">Manoa Falls Trail 🌟</div>
+          <div class="activity-detail">Rando 2,7 km (A/R) en forêt tropicale jusqu'à une chute de 46m. Magnifique, accessible enfants. Sol boueux, chaussures fermées.</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #5 depuis Ala Moana → Manoa (25 min)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-culture">
+        <span class="activity-icon">🎓</span>
+        <div class="activity-content">
+          <div class="activity-name">Université d'Hawaï · Campus Manoa</div>
+          <div class="activity-detail">Campus tropical magnifique, jardins, East-West Center. Visite libre.</div>
+          <span class="activity-tag">Culture</span>
+        </div>
+      </div>
+      <div class="activity cat-food">
+        <span class="activity-icon">🍡</span>
+        <div class="activity-content">
+          <div class="activity-name">Chinatown Food Tour</div>
+          <div class="activity-detail">Manapua, mochi, dim sum, marché de Chinatown. Bus #2 → Downtown.</div>
+          <span class="activity-tag">Gastronomie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 22 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Dimanche · Windward Coast</div>
+        <div class="day-label">Côte au vent</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">22</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-nature">
+        <span class="activity-icon">🏔️</span>
+        <div class="activity-content">
+          <div class="activity-name">Nu'uanu Pali Lookout</div>
+          <div class="activity-detail">Belvédère à 368m avec vue époustouflante sur la côte Windward. Vents forts ! Site de la Bataille de Nu'uanu (1795).</div>
+          <span class="activity-tag">Nature</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #55 (direction Kaneohe) → descendre Pali Hwy</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-beach">
+        <span class="activity-icon">🏝️</span>
+        <div class="activity-content">
+          <div class="activity-name">Lanikai Beach</div>
+          <div class="activity-detail">Régulièrement classée parmi les plus belles plages du monde. Eau turquoise, calme, moins fréquentée.</div>
+          <span class="activity-tag">Plage</span>
+        </div>
+      </div>
+      <div class="activity cat-nature">
+        <span class="activity-icon">🚣</span>
+        <div class="activity-content">
+          <div class="activity-name">Kayak vers les îlots Mokulua</div>
+          <div class="activity-detail">Location kayak depuis Kailua Beach ~$25/h. Paddler jusqu'aux "Mokes".</div>
+          <span class="activity-tag">Nature</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 23 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Lundi · Hanauma Bay</div>
+        <div class="day-label">Snorkeling paradisiaque</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">23</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin (départ 7h30)</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">🐠</span>
+        <div class="activity-content">
+          <div class="activity-name">Hanauma Bay Nature Preserve 🌟</div>
+          <div class="activity-detail">Réserve marine dans un cratère volcanique. Snorkeling avec poissons tropicaux et tortues. Réservation obligatoire en ligne ($25/adulte). Fermé mardi.</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #22 (Sea Life Park) depuis Waikiki (35 min)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-nature">
+        <span class="activity-icon">🦭</span>
+        <div class="activity-content">
+          <div class="activity-name">Makapu'u Lighthouse Trail</div>
+          <div class="activity-detail">Randonnée facile 2,4 km, vue sur Rabbit Island. Phoques moines hawaïens parfois visibles !</div>
+          <span class="activity-tag">Nature</span>
+        </div>
+      </div>
+      <div class="activity cat-surprise">
+        <span class="activity-icon">🎁</span>
+        <div class="activity-content">
+          <div class="activity-name">Surprise : Sea Life Park</div>
+          <div class="activity-detail">Parc marin avec dauphins, otaries, raies, requins. Nager avec les dauphins disponible. ~$40/adulte</div>
+          <span class="activity-tag">Surprise</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Mardi · Repos & Shopping</div>
+        <div class="day-label">Journée détente</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">24</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-food">
+        <span class="activity-icon">🥞</span>
+        <div class="activity-content">
+          <div class="activity-name">Brunch à l'Ala Moana</div>
+          <div class="activity-detail">Café 100 (loco moco légendaire), Liliha Bakery (coco puffs !) à 10 min</div>
+          <span class="activity-tag">Gastronomie</span>
+        </div>
+      </div>
+      <div class="activity cat-culture">
+        <span class="activity-icon">🛍️</span>
+        <div class="activity-content">
+          <div class="activity-name">Ala Moana Center Shopping</div>
+          <div class="activity-detail">Plus grand open-air mall des USA. Souvenirs, vêtements, produits locaux (koa wood, macadamia, café Kona).</div>
+          <span class="activity-tag">Culture</span>
+        </div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi / Soir</span></div>
+      <div class="activity cat-surprise">
+        <span class="activity-icon">🎁</span>
+        <div class="activity-content">
+          <div class="activity-name">Surprise : Magic Island Lagoon</div>
+          <div class="activity-detail">Lagon artificiel protégé idéal pour les enfants, à 5 min à pied de l'hôtel. Parfait pour le coucher de soleil.</div>
+          <span class="activity-tag">Surprise</span>
+        </div>
+      </div>
+      <div class="activity cat-food">
+        <span class="activity-icon">🌮</span>
+        <div class="activity-content">
+          <div class="activity-name">Food Trucks Ward Village</div>
+          <div class="activity-detail">Rassemblement de food trucks à Ward Village, 15 min à pied. Tacos fusion, poke, bánh mì.</div>
+          <span class="activity-tag">Gastronomie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SEMAINE 3 -->
+<div class="week-header">
+  <h2>Semaine 3 · Côte Ouest & Grands Finales</h2>
+  <div class="week-divider"></div>
+</div>
+
+<div class="days-grid">
+
+  <!-- 25 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Mercredi · Randonnée Pillbox</div>
+        <div class="day-label">Lanikai Ridge Trail</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">25</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin tôt</span></div>
+      <div class="activity cat-nature">
+        <span class="activity-icon">🎯</span>
+        <div class="activity-content">
+          <div class="activity-name">Lanikai Pillbox Hike (Kaiwa Ridge)</div>
+          <div class="activity-detail">Randonnée 3,5 km avec vue 360° sur Kailua et Lanikai. Bunkers WWII peints par des artistes locaux. Départ tôt pour éviter la chaleur.</div>
+          <span class="activity-tag">Nature</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #57 Ala Moana → Kailua (1h)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-culture">
+        <span class="activity-icon">🏺</span>
+        <div class="activity-content">
+          <div class="activity-name">Iolani Palace · Honolulu Downtown</div>
+          <div class="activity-detail">Seul palais royal américain. Résidence de la reine Lili'uokalani. ~$22/adulte.</div>
+          <span class="activity-tag">Culture</span>
+        </div>
+      </div>
+      <div class="activity cat-surprise">
+        <span class="activity-icon">🎁</span>
+        <div class="activity-content">
+          <div class="activity-name">Surprise : Aloha Tower Marketplace</div>
+          <div class="activity-detail">Tour historique du port de Honolulu, vue panoramique gratuite, marché artisanal.</div>
+          <span class="activity-tag">Surprise</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 26 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Jeudi · Côte Ouest & Coucher Soleil</div>
+        <div class="day-label">Ko Olina & Waianae</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">26</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-beach">
+        <span class="activity-icon">🐋</span>
+        <div class="activity-content">
+          <div class="activity-name">Ko Olina Lagoons</div>
+          <div class="activity-detail">4 lagons artificiels calmes parfaits pour les enfants. Février = saison baleines ! Possible de les voir depuis la côte.</div>
+          <span class="activity-tag">Plage</span>
+        </div>
+      </div>
+      <div class="transport-bar">
+        <div class="transport-pill">🚌 Bus #40 Ala Moana → Ko Olina (1h10)</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi / Soir</span></div>
+      <div class="activity cat-star">
+        <span class="activity-icon">🌅</span>
+        <div class="activity-content">
+          <div class="activity-name">Kaena Point State Park 🌟</div>
+          <div class="activity-detail">Pointe la plus à l'ouest d'Oahu, réserve naturelle. Phoques moines hawaïens, puffins. Rando aller 5 km depuis parking. Coucher de soleil extraordinaire.</div>
+          <span class="activity-tag">Incontournable</span>
+        </div>
+      </div>
+      <div class="activity cat-food">
+        <span class="activity-icon">🍕</span>
+        <div class="activity-content">
+          <div class="activity-name">Dîner d'adieu · Top of Waikiki</div>
+          <div class="activity-detail">Restaurant panoramique tournant avec vue sur Honolulu illuminé. Réserver. Dernier grand soir.</div>
+          <span class="activity-tag">Gastronomie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 27 FEV -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">Vendredi · Aloha & Départ</div>
+        <div class="day-label">Dernières heures à Oahu</div>
+      </div>
+      <div style="text-align:right">
+        <div class="day-num">27</div>
+        <div class="day-label">Fév</div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">☀️</span><span class="half-label">Matin</span></div>
+      <div class="activity cat-food">
+        <span class="activity-icon">🌺</span>
+        <div class="activity-content">
+          <div class="activity-name">Dernier petit-déjeuner hawaïen</div>
+          <div class="activity-detail">Açaï bowl + kona coffee au Heavenly Island Lifestyle, Waikiki. 5 min bus.</div>
+          <span class="activity-tag">Gastronomie</span>
+        </div>
+      </div>
+      <div class="activity cat-beach">
+        <span class="activity-icon">🏖️</span>
+        <div class="activity-content">
+          <div class="activity-name">Dernière baignade à Ala Moana Beach</div>
+          <div class="activity-detail">Gravez ce moment dans votre mémoire. La plage est à 5 min à pied.</div>
+          <span class="activity-tag">Plage</span>
+        </div>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-time"><span class="half-icon">🌙</span><span class="half-label">Après-midi</span></div>
+      <div class="activity cat-transport">
+        <span class="activity-icon">🚌</span>
+        <div class="activity-content">
+          <div class="activity-name">Bus #20 → HNL Airport</div>
+          <div class="activity-detail">Prévoir 3h avant le vol. Prendre le bus au moins 1h15 avant.</div>
+          <span class="activity-tag">Transport</span>
+        </div>
+      </div>
+      <div class="activity cat-surprise">
+        <span class="activity-icon">🎁</span>
+        <div class="activity-content">
+          <div class="activity-name">Lei d'au revoir à l'aéroport</div>
+          <div class="activity-detail">Tradition hawaïenne : offrir un lei de plumeria à l'aéroport. Boutiques dans les terminaux.</div>
+          <span class="activity-tag">Surprise</span>
+        </div>
+      </div>
+    </div>
+    <div class="tips-box"><strong>🌺 Mahalo !</strong> Aloha signifie bonjour, au revoir et amour. Emportez l'esprit Aloha avec vous.</div>
+  </div>
+
+</div>
+
+<!-- INFOS PRATIQUES -->
+<div class="practical-section">
+  <h3>🗺️ Infos Pratiques Famille</h3>
+  <div class="practical-grid">
+
+    <div class="pcard">
+      <h4>🚌 The Bus (Oahu Transit)</h4>
+      <p>Réseau couvre toute l'île. Tarif : <strong>$3/adulte, gratuit -6 ans</strong>. Achetez un Monthly Pass ($80) ou Day Pass ($7.50) si vous utilisez beaucoup. App : <em>DaBus2</em> pour les horaires en temps réel.</p>
+    </div>
+
+    <div class="pcard">
+      <h4>📅 Réservations Prioritaires</h4>
+      <ul>
+        <li>Atlantis Submarine → 1 sem avant</li>
+        <li>Pearl Harbor → 2-3 sem avant</li>
+        <li>Hanauma Bay → 2 sem avant</li>
+        <li>Polynesian Cultural Center Luau → 1 sem</li>
+        <li>Kualoa Ranch Movie Tour → 1 sem</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <h4>🌡️ Météo Février</h4>
+      <p>Saison sèche s'installe. Températures : <strong>22-27°C</strong>. Possibilité d'averses côté Windward. Côté West Shore (Ko Olina) = plus sec. Mer calme = idéal snorkeling.</p>
+    </div>
+
+    <div class="pcard">
+      <h4>🐋 Bonus Février</h4>
+      <p>Février est le <strong>pic de la saison des baleines à bosse</strong> autour d'Oahu. Whale watching tours depuis Waikiki (~$50/adulte) ou observation depuis Makapu'u et Ko Olina gratuits.</p>
+    </div>
+
+    <div class="pcard">
+      <h4>💰 Budget Estimatif</h4>
+      <ul>
+        <li>Atlantis : ~$120/ad, $60/enf</li>
+        <li>Pearl Harbor : gratuit + navette</li>
+        <li>Hanauma Bay : $25/ad</li>
+        <li>Luau PCC : ~$120/ad, $80/enf</li>
+        <li>Kualoa Ranch : ~$60/ad</li>
+        <li>Bus/jour : $7.50 pass journée</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <h4>👧 Tips Enfants</h4>
+      <ul>
+        <li>Crème solaire SPF 50+ reef-safe obligatoire</li>
+        <li>Chaussures aquatiques pour snorkeling</li>
+        <li>Jurassic Park tour = coup de cœur garanti</li>
+        <li>Tortues marines : ne pas toucher (amende $500 !)</li>
+        <li>Eau potable du robinet partout</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  Programme créé avec ❤️ · <span>Aloha !</span> · Oahu, Hawaï · Février 2026
+</div>
+
+<!-- CUSTOMIZE BUTTON -->
+<button class="customize-btn" id="customizeBtn" onclick="togglePanel()">🎨 Personnaliser</button>
+
+<!-- CUSTOMIZE PANEL -->
+<div class="customize-panel" id="customizePanel">
+  <h3>🎨 Personnalisation</h3>
+  <button class="close-panel" onclick="togglePanel()">✕</button>
+
+  <div class="panel-section">
+    <label>Thème de couleurs</label>
+    <div id="colorRows"></div>
+  </div>
+
+  <div class="panel-section">
+    <label>Police de caractères</label>
+    <select class="font-select" id="fontSelect" onchange="changeFont()">
+      <option value="'DM Sans', sans-serif">DM Sans (défaut)</option>
+      <option value="'Segoe UI', sans-serif">Segoe UI</option>
+      <option value="'Arial', sans-serif">Arial</option>
+      <option value="'Georgia', serif">Georgia</option>
+      <option value="'Courier New', monospace">Courier New</option>
+      <option value="'Playfair Display', serif">Playfair Display</option>
+      <option value="'Comic Sans MS', cursive">Comic Sans MS</option>
+    </select>
+  </div>
+
+  <div class="panel-section">
+    <label>Police des titres</label>
+    <select class="font-select" id="headingFontSelect" onchange="changeHeadingFont()">
+      <option value="'Playfair Display', serif">Playfair Display (défaut)</option>
+      <option value="'DM Sans', sans-serif">DM Sans</option>
+      <option value="'Georgia', serif">Georgia</option>
+      <option value="'Arial Black', sans-serif">Arial Black</option>
+      <option value="'Courier New', monospace">Courier New</option>
+    </select>
+  </div>
+
+  <div class="panel-section">
+    <label>Couleur de fond (RGB)</label>
+    <div class="rgb-row">
+      <span>R</span>
+      <input type="number" id="bgR" min="0" max="255" value="26" onchange="changeBgColor()">
+      <span>V</span>
+      <input type="number" id="bgG" min="0" max="255" value="26" onchange="changeBgColor()">
+      <span>B</span>
+      <input type="number" id="bgB" min="0" max="255" value="46" onchange="changeBgColor()">
+      <div class="rgb-preview" id="bgPreview" style="background:rgb(26,26,46)"></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-reset" onclick="resetDefaults()">↺ Réinitialiser</button>
+    <button class="btn-save" onclick="saveSettings()">✓ Appliquer</button>
+  </div>
+</div>
+
+<script>
+/* POLYFILLS SAFARI */
+if(!NodeList.prototype.forEach){NodeList.prototype.forEach=function(cb,i){i=i||window;for(var n=0;n<this.length;n++){cb.call(i,this[n],n,this);}};}
+if(!DOMTokenList.prototype.forEach){DOMTokenList.prototype.forEach=function(cb,i){i=i||window;for(var n=0;n<this.length;n++){cb.call(i,this[n],n,this);}};}
+
+(function(){
+  'use strict';
+  var DC={ocean:'#0077a8',lagoon:'#00b4d8',sand:'#f5e6c8',coral:'#e85d4a',palm:'#2d6a4f',sunset:'#f4a261',lava:'#1a1a2e',foam:'#f0f8ff',gold:'#d4a017'};
+  var DL={ocean:'Océan',lagoon:'Lagon',sand:'Sable',coral:'Corail',palm:'Palmier',sunset:'Coucher soleil',lava:'Lave',foam:'Écume',gold:'Or'};
+  var SKEY='hawaii-settings',EKEY='hawaii-day-edits';
+
+  function cl(v,a,b){return Math.max(a,Math.min(b,parseInt(v)||0));}
+  function toHex(v){v=v.trim();if(/^#[0-9a-fA-F]{6}$/.test(v))return v;if(/^[0-9a-fA-F]{6}$/.test(v))return '#'+v;var d=document.createElement('div');d.style.color=v;if(d.style.color!==''){document.body.appendChild(d);var c=getComputedStyle(d).color;document.body.removeChild(d);var m=c.match(/(\d+)/g);if(m&&m.length>=3){return '#'+cl(m[0],0,255).toString(16).padStart(2,'0')+cl(m[1],0,255).toString(16).padStart(2,'0')+cl(m[2],0,255).toString(16).padStart(2,'0');}}return null;}
+  function toast(msg){try{var e=document.getElementById('toast-msg');if(!e){e=document.createElement('div');e.id='toast-msg';e.style.cssText='position:fixed;bottom:80px;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(0,180,216,0.92);color:#fff;padding:10px 24px;border-radius:30px;font-size:0.82rem;z-index:100000;pointer-events:none;opacity:0;-webkit-transition:opacity 0.3s;transition:opacity 0.3s;font-family:DM Sans,sans-serif;box-shadow:0 4px 20px rgba(0,0,0,0.4);';document.body.appendChild(e);}e.textContent=msg;e.style.opacity='1';setTimeout(function(){e.style.opacity='0';},2200);}catch(x){}}
+
+  function applyColor(k,v){try{var h=toHex(v);if(!h)return;document.documentElement.style.setProperty('--'+k,h);var a=document.getElementById('prev_'+k),b=document.getElementById('hex_'+k),c=document.getElementById('picker_'+k);if(a)a.style.background=h;if(b)b.value=h;if(c)c.value=h;}catch(x){}}
+
+  function changeBgColor(){try{var r=cl(document.getElementById('bgR').value,0,255),g=cl(document.getElementById('bgG').value,0,255),b=cl(document.getElementById('bgB').value,0,255);var rgb='rgb('+r+','+g+','+b+')';document.getElementById('bgPreview').style.background=rgb;document.documentElement.style.setProperty('--lava',rgb);document.body.style.background=rgb;}catch(x){}}
+  function changeFont(){try{document.body.style.fontFamily=document.getElementById('fontSelect').value;}catch(x){}}
+  function changeHeadingFont(){try{var f=document.getElementById('headingFontSelect').value;var elts=document.querySelectorAll('h1,h2,h3,h4,h5,h6,.day-title,.week-header h2,.pcard h4,.hero h1');elts.forEach(function(e){e.style.fontFamily=f;});}catch(x){}}
+
+  function saveSettings(){try{var d={colors:{},font:'',headingFont:'',bg:''};Object.keys(DC).forEach(function(k){var e=document.getElementById('hex_'+k);d.colors[k]=e?e.value:DC[k];});d.font=document.getElementById('fontSelect').value;d.headingFont=document.getElementById('headingFontSelect').value;d.bg='rgb('+document.getElementById('bgR').value+','+document.getElementById('bgG').value+','+document.getElementById('bgB').value+')';localStorage.setItem(SKEY,JSON.stringify(d));toast('✓ Paramètres enregistrés !');}catch(x){}}
+  function loadSettings(){try{var r=localStorage.getItem(SKEY);if(!r)return;var d=JSON.parse(r);if(d.colors){Object.keys(d.colors).forEach(function(k){if(DC[k])applyColor(k,d.colors[k]);});}if(d.font){var fs=document.getElementById('fontSelect');for(var i=0;i<fs.options.length;i++){if(fs.options[i].value===d.font){fs.selectedIndex=i;break;}}changeFont();}if(d.headingFont){var hs=document.getElementById('headingFontSelect');for(var j=0;j<hs.options.length;j++){if(hs.options[j].value===d.headingFont){hs.selectedIndex=j;break;}}changeHeadingFont();}if(d.bg){var m=d.bg.match(/(\d+)/g);if(m&&m.length>=3){document.getElementById('bgR').value=m[0];document.getElementById('bgG').value=m[1];document.getElementById('bgB').value=m[2];changeBgColor();}}}catch(x){}}
+  function resetDefaults(){try{Object.keys(DC).forEach(function(k){applyColor(k,DC[k]);});document.getElementById('fontSelect').value="'DM Sans', sans-serif";changeFont();document.getElementById('headingFontSelect').value="'Playfair Display', serif";changeHeadingFont();document.getElementById('bgR').value=26;document.getElementById('bgG').value=26;document.getElementById('bgB').value=46;changeBgColor();localStorage.removeItem(SKEY);toast('↺ Paramètres réinitialisés');}catch(x){}}
+
+  function initColorRows(){try{var c=document.getElementById('colorRows');if(!c)return;c.innerHTML='';Object.keys(DC).forEach(function(k){var row=document.createElement('div');row.className='color-row';var p=document.createElement('input');p.type='color';p.id='picker_'+k;p.value=DC[k];p.setAttribute('data-k',k);p.addEventListener('input',function(){applyColor(this.getAttribute('data-k'),this.value);});var s=document.createElement('div');s.className='color-preview';s.id='prev_'+k;s.style.background=DC[k];s.setAttribute('data-k',k);s.addEventListener('click',function(){document.getElementById('picker_'+this.getAttribute('data-k')).click();});var h=document.createElement('input');h.type='text';h.id='hex_'+k;h.value=DC[k];h.maxLength=7;h.setAttribute('data-k',k);h.addEventListener('change',function(){applyColor(this.getAttribute('data-k'),this.value);});var l=document.createElement('span');l.className='swatch-label';l.textContent=DL[k];row.appendChild(p);row.appendChild(s);row.appendChild(h);row.appendChild(l);c.appendChild(row);});}catch(x){}}
+
+  function buildActivityHTML(name,detail,icon,cat,tag){return '<span class="activity-icon">'+(icon||'📍')+'</span><div class="activity-content"><div class="activity-name">'+(name||'Activité')+'</div>'+(detail?'<div class="activity-detail">'+detail+'</div>':'')+(tag?'<span class="activity-tag">'+tag+'</span>':'')+'</div><button class="act-btn act-edit" title="Modifier">✏️</button><button class="act-btn act-del" title="Supprimer">✕</button>';}
+
+  function getCatClass(el){var r='cat-star';el.classList.forEach(function(c){if(c.indexOf('cat-')===0)r=c;});return r;}
+  function setCatClass(el,nc){el.classList.forEach(function(c){if(c.indexOf('cat-')===0)el.classList.remove(c);});el.classList.add(nc);}
+
+  function addActivityToCard(card,name,detail,icon,cat,tag){try{var hls=card.querySelectorAll('.half');var half=hls.length?hls[hls.length-1]:card;var div=document.createElement('div');div.className='activity '+(cat||'cat-star');div.innerHTML=buildActivityHTML(name,detail,icon,cat,tag);var ab=half.querySelector('.add-act-btn');if(ab)half.insertBefore(div,ab);else half.appendChild(div);div.querySelector('.act-edit').addEventListener('click',function(){inlineEdit(div);});div.querySelector('.act-del').addEventListener('click',function(){div.remove();saveDayEdits();});saveDayEdits();return div;}catch(x){}}
+
+  function inlineEdit(actDiv){try{if(actDiv.querySelector('.act-inline-form'))return;var ne=actDiv.querySelector('.activity-name'),de=actDiv.querySelector('.activity-detail'),te=actDiv.querySelector('.activity-tag'),ie=actDiv.querySelector('.activity-icon');var cc=getCatClass(actDiv);var form=document.createElement('div');form.className='act-inline-form show';var opts=['cat-star','cat-nature','cat-culture','cat-beach','cat-food','cat-surprise','cat-transport'];var lbls=['⭐ Incontournable','🌿 Nature','🏛️ Culture','🏖️ Plage','🍽️ Gastronomie','🎁 Surprise','🚌 Transport'];var sH='';for(var i=0;i<opts.length;i++){sH+='<option value="'+opts[i]+'"'+(cc===opts[i]?' selected':'')+'>'+lbls[i]+'</option>';}form.innerHTML='<input type="text" placeholder="Nom *" value="'+(ne?ne.textContent:'')+'"><input type="text" placeholder="Détail" value="'+(de?de.textContent:'')+'"><input type="text" placeholder="Icône (emoji)" value="'+(ie?ie.textContent:'📍')+'"><select>'+sH+'</select><input type="text" placeholder="Tag" value="'+(te?te.textContent:'')+'"><div class="form-actions"><button class="form-ok">✓ OK</button><button class="form-cancel">✕</button></div>';actDiv.appendChild(form);var ins=form.querySelectorAll('input'),sel=form.querySelector('select');form.querySelector('.form-cancel').addEventListener('click',function(){form.remove();});form.querySelector('.form-ok').addEventListener('click',function(){var nn=ins[0].value.trim();if(!nn){ins[0].focus();return;}var nd=ins[1].value.trim(),ni=ins[2].value.trim()||'📍',nc=sel.value,nt=ins[3].value.trim();if(ne)ne.textContent=nn;if(nd){if(de)de.textContent=nd;else{var x=document.createElement('div');x.className='activity-detail';x.textContent=nd;actDiv.querySelector('.activity-content').appendChild(x);}}if(ni&&ie)ie.textContent=ni;if(te)te.textContent=nt;else if(nt){var y=document.createElement('span');y.className='activity-tag';y.textContent=nt;actDiv.querySelector('.activity-content').appendChild(y);}setCatClass(actDiv,nc);form.remove();saveDayEdits();});}catch(x){}}
+
+  function saveDayEdits(){try{var data={};document.querySelectorAll('.day-card').forEach(function(card){var te=card.querySelector('.day-title'),lbs=card.querySelectorAll('.day-label'),ne=card.querySelector('.day-num');var key=ne?ne.textContent.trim():'';data[key]={title:te?te.textContent.trim():'',num:ne?ne.textContent.trim():'',dayLabel:lbs[0]?lbs[0].textContent.trim():'',month:lbs[1]?lbs[1].textContent.trim():'',acts:[]};card.querySelectorAll('.activity').forEach(function(act){var n=act.querySelector('.activity-name'),d=act.querySelector('.activity-detail'),t=act.querySelector('.activity-tag'),ic=act.querySelector('.activity-icon');data[key].acts.push({name:n?n.textContent.trim():'',detail:d?d.textContent.trim():'',tag:t?t.textContent.trim():'',icon:ic?ic.textContent.trim():'📍',cat:getCatClass(act)});});});localStorage.setItem(EKEY,JSON.stringify(data));}catch(x){}}
+
+  function loadDayEdits(){try{var raw=localStorage.getItem(EKEY);if(!raw)return;var data=JSON.parse(raw);document.querySelectorAll('.day-card').forEach(function(card){var ne=card.querySelector('.day-num');var key=ne?ne.textContent.trim():'';var sv=data[key];if(!sv)return;var te=card.querySelector('.day-title'),lbs=card.querySelectorAll('.day-label');if(te&&sv.title)te.textContent=sv.title;if(ne&&sv.num)ne.textContent=sv.num;if(lbs[0]&&sv.dayLabel)lbs[0].textContent=sv.dayLabel;if(lbs[1]&&sv.month)lbs[1].textContent=sv.month;if(sv.acts&&sv.acts.length){card.querySelectorAll('.activity').forEach(function(a){a.remove();});sv.acts.forEach(function(a){addActivityToCard(card,a.name,a.detail,a.icon,a.cat,a.tag);});}});}catch(x){}}
+
+  function initDayEditing(){try{document.querySelectorAll('.day-card').forEach(function(card){
+    if(!card.querySelector('.day-edit-btn')){var eb=document.createElement('button');eb.className='day-edit-btn';eb.textContent='✏️ Modifier';eb.addEventListener('click',function(e){e.stopPropagation();var te=card.querySelector('.day-title');var labels=card.querySelectorAll('.day-label');var nt=prompt('Titre du jour :',te?te.textContent.trim():'');if(nt===null)return;var nv=prompt('Numéro du jour :',labels[0]?labels[0].textContent.trim():'');if(nv===null)return;var ns=prompt('Sous-titre :',labels[0]?labels[0].textContent.trim():'');if(ns===null)return;var nm=prompt('Mois :',labels.length>1?labels[1].textContent.trim():'Fév');if(nm===null)return;if(te)te.textContent=nt.trim();var dn=card.querySelector('.day-num');if(dn)dn.textContent=nv.trim();if(labels[0])labels[0].textContent=ns.trim();if(labels.length>1)labels[1].textContent=nm.trim();saveDayEdits();});card.appendChild(eb);}
+    var labels=card.querySelectorAll('.day-label');var dn=card.querySelector('.day-num');
+    if(dn){dn.style.cursor='pointer';dn.title='Cliquer';dn.addEventListener('click',function(e){e.stopPropagation();var nv=prompt('Jour :',dn.textContent.trim());if(nv&&nv.trim()!==''){dn.textContent=nv.trim();saveDayEdits();}});}
+    if(labels.length>0){labels[0].style.cursor='pointer';labels[0].title='Cliquer';labels[0].addEventListener('click',function(e){e.stopPropagation();var nv=prompt('Sous-titre :',labels[0].textContent.trim());if(nv&&nv.trim()!==''){labels[0].textContent=nv.trim();saveDayEdits();}});}
+    card.querySelectorAll('.activity').forEach(function(act){if(!act.querySelector('.act-edit')){var b=document.createElement('button');b.className='act-btn act-edit';b.textContent='✏️';b.addEventListener('click',function(){inlineEdit(act);});act.appendChild(b);}if(!act.querySelector('.act-del')){var b2=document.createElement('button');b2.className='act-btn act-del';b2.textContent='✕';b2.addEventListener('click',function(){act.remove();saveDayEdits();});act.appendChild(b2);}});
+    var hls=card.querySelectorAll('.half');hls.forEach(function(half){if(!half.querySelector('.add-act-btn')){var ab=document.createElement('button');ab.className='add-act-btn';ab.textContent='＋ Ajouter';ab.addEventListener('click',function(){if(half.querySelector('.add-form'))return;var form=document.createElement('div');form.className='act-inline-form show add-form';var opts=['cat-star','cat-nature','cat-culture','cat-beach','cat-food','cat-surprise','cat-transport'];var lbls=['⭐ Incontournable','🌿 Nature','🏛️ Culture','🏖️ Plage','🍽️ Gastronomie','🎁 Surprise','🚌 Transport'];var sH='';for(var i=0;i<opts.length;i++){sH+='<option value="'+opts[i]+'">'+lbls[i]+'</option>';}form.innerHTML='<input type="text" placeholder="Nom *"><input type="text" placeholder="Détail"><input type="text" placeholder="Icône" value="📍"><select>'+sH+'</select><input type="text" placeholder="Tag"><div class="form-actions"><button class="form-ok">✓ Ajouter</button><button class="form-cancel">✕</button></div>';half.insertBefore(form,ab);var ins=form.querySelectorAll('input'),sel=form.querySelector('select');form.querySelector('.form-cancel').addEventListener('click',function(){form.remove();});form.querySelector('.form-ok').addEventListener('click',function(){var n=ins[0].value.trim();if(!n){ins[0].focus();return;}var d=ins[1].value.trim(),ic=ins[2].value.trim()||'📍',c=sel.value,t=ins[3].value.trim();var div=document.createElement('div');div.className='activity '+c;div.innerHTML=buildActivityHTML(n,d,ic,c,t);half.insertBefore(div,ab);div.querySelector('.act-edit').addEventListener('click',function(){inlineEdit(div);});div.querySelector('.act-del').addEventListener('click',function(){div.remove();saveDayEdits();});form.remove();saveDayEdits();});ins[0].focus();});half.appendChild(ab);}});
+  });}catch(x){}}
+
+  window.togglePanel=function(){try{document.getElementById('customizePanel').classList.toggle('open');}catch(x){}};
+  window.changeBgColor=changeBgColor;window.changeFont=changeFont;window.changeHeadingFont=changeHeadingFont;
+  window.saveSettings=saveSettings;window.loadSettings=loadSettings;window.resetDefaults=resetDefaults;
+  window.initDayEditing=initDayEditing;
+
+  initColorRows();loadSettings();initDayEditing();loadDayEdits();
+
+})();
+
+/* JE T'AIME MAMAN */
+try{var flower=document.querySelector('.hero-emoji');if(flower){flower.addEventListener('click',function(){var ov=document.createElement('div');ov.className='maman-msg show';ov.innerHTML='<span>Je t&apos;aime maman</span> <button class="close-maman" onclick="this.parentElement.remove()">✕</button>';document.body.appendChild(ov);ov.addEventListener('click',function(e){if(e.target===this)this.remove();});});}}catch(x){}
+</script>
+
+</body>
+</html>
